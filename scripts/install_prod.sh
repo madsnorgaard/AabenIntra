@@ -87,9 +87,13 @@ $DRUSH en \
   aabenintra_activity \
   aabenintra_gdpr \
   aabenintra_observability \
+  aabenintra_security \
   aabenintra_ops
 # Sentry/GlitchTip client: inert until SENTRY_DSN is set (docs/OBSERVABILITY.md).
 $DRUSH en raven
+
+echo "==> Intranet: no anonymous access to content"
+$DRUSH role:perm:remove anonymous 'access content'
 
 echo "==> Theme: default = aabenintra, front page = /dashboard"
 $DRUSH theme:enable aabenintra

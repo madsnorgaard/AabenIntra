@@ -5,6 +5,7 @@ aabenintra_channels.directory:
     _title: 'Channels'
   requirements:
     _permission: 'access content'
+    _user_is_logged_in: 'TRUE'
 
 aabenintra_channels.news:
   path: '/news'
@@ -13,6 +14,7 @@ aabenintra_channels.news:
     _title: 'News'
   requirements:
     _permission: 'access content'
+    _user_is_logged_in: 'TRUE'
 
 aabenintra_channels.channel:
   path: '/channels/{taxonomy_term}'
@@ -21,6 +23,7 @@ aabenintra_channels.channel:
     _title: 'Channel'
   requirements:
     _permission: 'access content'
+    _user_is_logged_in: 'TRUE'
     taxonomy_term: \d+
   options:
     parameters:

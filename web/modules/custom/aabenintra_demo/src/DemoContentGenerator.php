@@ -194,7 +194,7 @@ final class DemoContentGenerator {
         'name' => $person['name'],
         'mail' => $person['mail'],
         'status' => 1,
-        'pass' => 'demo',
+        'pass' => bin2hex(random_bytes(24)),
       ]);
       $user->save();
       $ids[] = (int) $user->id();

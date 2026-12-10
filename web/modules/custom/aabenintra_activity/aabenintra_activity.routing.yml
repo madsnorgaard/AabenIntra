@@ -5,3 +5,4 @@ aabenintra_activity.feed:
     _title: 'Activity'
   requirements:
     _permission: 'access content'
+    _user_is_logged_in: 'TRUE'

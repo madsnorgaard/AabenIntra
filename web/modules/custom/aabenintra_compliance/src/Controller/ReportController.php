@@ -85,7 +85,7 @@ final class ReportController extends ControllerBase {
     fputcsv($out, ['Title', 'Type', 'Acknowledged', 'Of users', 'Percent']);
     foreach ($this->rows() as $r) {
       $pct = $r['total'] > 0 ? round(100 * $r['read'] / $r['total']) : 0;
-      fputcsv($out, [$r['node']->label(), $r['node']->bundle(), $r['read'], $r['total'], $pct]);
+      fputcsv($out, [self::csvCell($r['node']->label()), $r['node']->bundle(), $r['read'], $r['total'], $pct]);
     }
     rewind($out);
     $csv = stream_get_contents($out);
@@ -94,6 +94,16 @@ final class ReportController extends ControllerBase {
       'Content-Type' => 'text/csv; charset=utf-8',
       'Content-Disposition' => 'attachment; filename="mandatory-reads.csv"',
     ]);
+  }
+
+  /**
+   * Neutralises spreadsheet formulas in a CSV cell.
+   */
+  private static function csvCell(mixed $value): mixed {
+    if (is_string($value) && $value !== '' && str_contains("=+-@\t\r", $value[0])) {
+      return "'" . $value;
+    }
+    return $value;
   }
 
 }
