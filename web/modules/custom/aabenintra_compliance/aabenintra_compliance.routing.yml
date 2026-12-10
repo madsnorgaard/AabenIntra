@@ -5,6 +5,8 @@ aabenintra_compliance.acknowledge:
   methods: [POST]
   requirements:
     _permission: 'access content'
+    _user_is_logged_in: 'TRUE'
+    _entity_access: 'node.view'
     node: \d+
   options:
     parameters:

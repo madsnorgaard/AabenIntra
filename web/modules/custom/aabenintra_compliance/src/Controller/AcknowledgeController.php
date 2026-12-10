@@ -35,6 +35,9 @@ final class AcknowledgeController extends ControllerBase {
     if (!$this->csrfToken->validate((string) $request->headers->get('X-CSRF-Token', ''), self::CSRF_KEY)) {
       return new JsonResponse(['error' => 'Invalid CSRF token'], 403);
     }
+    if (!$node->hasField('field_mandatory') || !$node->get('field_mandatory')->value) {
+      return new JsonResponse(['error' => 'Not mandatory reading'], 404);
+    }
     // Record against the node in the language the user is viewing.
     $langcode = $node->language()->getId();
     $this->receipts->record((int) $node->id(), (int) $this->currentUser()->id(), $langcode);

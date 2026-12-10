@@ -134,15 +134,15 @@ final class AuditLogController extends ControllerBase {
             $row['id'],
             $formatter->format($row['created'], 'custom', 'Y-m-d\TH:i:s\Z', 'UTC'),
             $row['created'],
-            $row['event'],
-            $row['severity'],
+            self::csvCell($row['event']),
+            self::csvCell($row['severity']),
             $row['uid'],
-            $row['username_attempted'],
-            $row['ip'],
-            $row['ip_anonymised'],
-            $row['user_agent'],
-            $row['session_hash'],
-            json_encode($row['details'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+            self::csvCell($row['username_attempted']),
+            self::csvCell($row['ip']),
+            self::csvCell($row['ip_anonymised']),
+            self::csvCell($row['user_agent']),
+            self::csvCell($row['session_hash']),
+            self::csvCell(json_encode($row['details'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)),
           ]);
         }
         $offset += self::CSV_CHUNK;
@@ -173,6 +173,16 @@ final class AuditLogController extends ControllerBase {
       $parts[] = $key . ': ' . (string) $value;
     }
     return implode(', ', $parts);
+  }
+
+  /**
+   * Neutralises spreadsheet formulas in a CSV cell.
+   */
+  private static function csvCell(mixed $value): mixed {
+    if (is_string($value) && $value !== '' && str_contains("=+-@\t\r", $value[0])) {
+      return "'" . $value;
+    }
+    return $value;
   }
 
 }

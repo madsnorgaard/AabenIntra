@@ -17,4 +17,7 @@ drush cr
 # call is a cheap no-op afterwards. Then validate the deploy: a failing check
 # fails the post-deploy (set -e). See docs/DEPLOYMENT.md.
 drush pm:install aabenintra_ops --yes
+# An intranet has no public content. Tenants installed before install_prod.sh
+# revoked this still let anonymous visitors read nodes and the directory.
+drush role:perm:remove anonymous 'access content'
 drush aabenintra:validate

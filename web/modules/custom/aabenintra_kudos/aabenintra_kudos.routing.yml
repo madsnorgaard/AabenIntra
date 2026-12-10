@@ -5,3 +5,4 @@ aabenintra_kudos.wall:
     _title: 'Recognition wall'
   requirements:
     _permission: 'access content'
+    _user_is_logged_in: 'TRUE'

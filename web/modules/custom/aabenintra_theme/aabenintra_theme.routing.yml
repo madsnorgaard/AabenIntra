@@ -5,6 +5,7 @@ aabenintra_theme.preferences_get:
   methods: [GET]
   requirements:
     _permission: 'access content'
+    _user_is_logged_in: 'TRUE'
 
 aabenintra_theme.preferences_patch:
   path: '/aabenintra/preferences'
@@ -13,3 +14,4 @@ aabenintra_theme.preferences_patch:
   methods: [PATCH]
   requirements:
     _permission: 'access content'
+    _user_is_logged_in: 'TRUE'

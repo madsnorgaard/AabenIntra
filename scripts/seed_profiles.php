@@ -71,7 +71,7 @@ $ustorage = $etm->getStorage('user');
 $count = 0;
 foreach ($people as $display => [$username, $title, $unitName, $locName, $skills, $rgb]) {
   $existing = $ustorage->loadByProperties(['name' => $username]);
-  $user = $existing ? reset($existing) : User::create(['name' => $username, 'mail' => $username . '@example.test', 'status' => 1, 'pass' => 'demo']);
+  $user = $existing ? reset($existing) : User::create(['name' => $username, 'mail' => $username . '@example.test', 'status' => 1, 'pass' => bin2hex(random_bytes(24))]);
   $user->set('field_job_title', $title);
   $user->set('field_phone', '+45 ' . random_int(20000000, 99999999));
   if ($u = $tid('organisation', $unitName)) {
