@@ -9,6 +9,10 @@ updates:
     ignore:
       - dependency-name: "drupal/core*"
         update-types: ["version-update:semver-major"]
+      # group 4.x needs its update hooks before the container can rebuild on a 3.x
+      # database; production went down on 4.0.0 (reverted in #225). Upgrade by hand.
+      - dependency-name: "drupal/group"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "docker"
     directory: "/docker"
