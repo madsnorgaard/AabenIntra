@@ -11,7 +11,7 @@ dependencies:
   module:
     - datetime
     - path
-    - text
+    - text_with_summary
 id: node.event.default
 targetEntityType: node
 bundle: event

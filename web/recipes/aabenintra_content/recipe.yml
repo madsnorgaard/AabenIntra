@@ -6,6 +6,8 @@ install:
   - taxonomy
   - field
   - text
+  # Owns the text_with_summary field type (body) since Drupal 11.5.
+  - text_with_summary
   - options
   - datetime
   - link
