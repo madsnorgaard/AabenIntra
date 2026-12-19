@@ -32,6 +32,7 @@ services:
       - '@config.factory'
       - '@current_user'
       - '@logger.channel.aabenintra_gdpr'
+      - '@Drupal\user\AccountCancellation'
 
   aabenintra_gdpr.requests:
     class: Drupal\aabenintra_gdpr\ExportRequestStorage
