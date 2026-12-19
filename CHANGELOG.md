@@ -45,6 +45,11 @@ How to maintain this file
   post-deploy. `scripts/install_prod.sh` runs it as its final step.
 - New docs: `docs/DEPLOYMENT.md` (runbook, rollback), `docs/TENANT-ISOLATION.md`
   (isolation model and how to verify it), this changelog.
+- Drupal core 11.5.1 (#226): `drush updb` is required. It installs the new
+  core `text_with_summary` module, which now owns the body field type, and
+  rewrites the body storage, field and display dependencies to it. The
+  content recipe installs the module on fresh sites. `aabenintra_gdpr` now
+  needs core 11.5 (account deletion uses the `AccountCancellation` service).
 
 ## History
 
