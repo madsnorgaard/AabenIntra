@@ -11,6 +11,7 @@ use Drupal\Core\Database\Connection;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Session\AccountProxyInterface;
 use Drupal\Core\Site\Settings;
+use Drupal\user\AccountCancellation;
 use Drupal\user\UserDataInterface;
 use Drupal\user\UserInterface;
 use Psr\Log\LoggerInterface;
@@ -37,6 +38,7 @@ final class GdprEraser {
     private readonly ConfigFactoryInterface $configFactory,
     private readonly AccountProxyInterface $currentUser,
     private readonly LoggerInterface $logger,
+    private readonly AccountCancellation $accountCancellation,
   ) {}
 
   /**
@@ -162,20 +164,14 @@ final class GdprEraser {
   /**
    * Deletes the account the way core's cancel path does (user_cancel_delete).
    *
-   * user_cancel() only schedules _user_cancel() as a batch operation and
-   * expects the caller to run the batch; there is no batch runner on cron or
-   * in a kernel test, so the operation is invoked directly. The entity delete
-   * fires hook_user_predelete(), which is where node and comment cascade.
+   * AccountCancellation::cancel() only schedules cancelAccount() as a batch
+   * operation and expects the caller to run the batch; there is no batch
+   * runner on cron or in a kernel test, so the operation is invoked directly.
+   * The entity delete fires hook_user_predelete(), which is where node and
+   * comment cascade.
    */
   private function deleteAccount(UserInterface $subject): void {
-    if (function_exists('_user_cancel')) {
-      _user_cancel([], $subject, 'user_cancel_delete');
-      return;
-    }
-    $subject->delete();
-    if ((int) $subject->id() === (int) $this->currentUser->id()) {
-      $this->logger->warning('Erased the current user; session is left to expire.');
-    }
+    $this->accountCancellation->cancelAccount([], $subject, 'user_cancel_delete');
   }
 
   private function writeAuditRow(ErasureReport $report): void {

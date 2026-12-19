@@ -15,7 +15,7 @@ dependencies:
   module:
     - media_library
     - path
-    - text
+    - text_with_summary
 id: node.story.default
 targetEntityType: node
 bundle: story
