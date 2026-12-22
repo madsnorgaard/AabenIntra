@@ -268,24 +268,37 @@ function aabenintra_preprocess_group(array &$variables): void {
  * which the URL negotiator prefixes correctly (/ vs /da).
  */
 function aabenintra_preprocess_page(array &$variables): void {
+  // Department and organisation names are intranet content: without access to
+  // content (the login form) the page renders no navigation at all.
+  $show_nav = \Drupal::currentUser()->hasPermission('access content');
+  $variables['aabenintra_show_nav'] = $show_nav;
+  $variables['#cache']['contexts'][] = 'user.permissions';
+
   $manager = \Drupal::languageManager();
   if (!$manager->isMultilingual()) {
     return;
   }
   $current = $manager->getCurrentLanguage()->getId();
+  // On an error page <current> is /system/403 or /system/404, not the page the
+  // visitor asked for, so switch language on the front page instead.
+  $error_page = in_array(\Drupal::routeMatch()->getRouteName(), ['system.401', 'system.403', 'system.404', 'system.4xx'], TRUE);
+  $target = $error_page ? '<front>' : '<current>';
   $links = [];
   foreach ($manager->getLanguages() as $langcode => $language) {
     $links[] = [
       'langcode' => $langcode,
       'label' => strtoupper($langcode),
       'title' => $language->getName(),
-      'url' => Url::fromRoute('<current>', [], ['language' => $language])->toString(),
+      'url' => Url::fromRoute($target, [], ['language' => $language])->toString(),
       'active' => $langcode === $current,
     ];
   }
   $variables['aabenintra_langswitch'] = $links;
   $variables['#cache']['contexts'][] = 'languages:language_interface';
   $variables['#cache']['contexts'][] = 'url.path';
+  if (!$show_nav) {
+    return;
+  }
 
   // Build the main + quick-links menus for the left nav drawer.
   $variables['aabenintra_main_menu'] = _aabenintra_build_menu('main');

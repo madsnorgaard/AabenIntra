@@ -19,5 +19,5 @@ drush cr
 drush pm:install aabenintra_ops --yes
 # An intranet has no public content. Tenants installed before install_prod.sh
 # revoked this still let anonymous visitors read nodes and the directory.
-drush role:perm:remove anonymous 'access content'
+drush role:perm:remove anonymous 'access content,search content,access comments,view media'
 drush aabenintra:validate

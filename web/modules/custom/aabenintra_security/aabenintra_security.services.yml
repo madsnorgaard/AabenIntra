@@ -19,6 +19,12 @@ services:
     tags:
       - { name: event_subscriber }
 
+  aabenintra_security.anonymous_login_redirect:
+    class: Drupal\aabenintra_security\EventSubscriber\AnonymousLoginRedirectSubscriber
+    arguments: ['@current_user', '@redirect.destination']
+    tags:
+      - { name: event_subscriber }
+
   aabenintra_security.twig_extension:
     class: Drupal\aabenintra_security\Twig\CspNonceExtension
     arguments: ['@aabenintra_security.nonce']

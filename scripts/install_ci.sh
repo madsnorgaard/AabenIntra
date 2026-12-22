@@ -140,7 +140,11 @@ $DRUSH en \
   aabenintra_social \
   aabenintra_kudos \
   aabenintra_channels \
-  aabenintra_activity
+  aabenintra_activity \
+  aabenintra_security
+
+echo "==> Intranet: no anonymous access to content"
+$DRUSH role:perm:remove anonymous 'access content,search content,access comments,view media'
 
 echo "==> Optional config whose dependencies are met by now"
 # Core installs a module's config/optional only while that module itself is

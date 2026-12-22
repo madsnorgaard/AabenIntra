@@ -93,7 +93,7 @@ $DRUSH en \
 $DRUSH en raven
 
 echo "==> Intranet: no anonymous access to content"
-$DRUSH role:perm:remove anonymous 'access content'
+$DRUSH role:perm:remove anonymous 'access content,search content,access comments,view media'
 
 echo "==> Theme: default = aabenintra, front page = /dashboard"
 $DRUSH theme:enable aabenintra

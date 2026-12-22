@@ -6,7 +6,9 @@
 #}
 <div class="ai-page">
   <header class="ai-header" role="banner">
-    <button type="button" class="ai-iconbtn" data-ai-nav-toggle aria-expanded="false" aria-controls="ai-nav" title="{{ 'Menu'|t }}" aria-label="{{ 'Menu'|t }}">☰</button>
+    {% if aabenintra_show_nav %}
+      <button type="button" class="ai-iconbtn" data-ai-nav-toggle aria-expanded="false" aria-controls="ai-nav" title="{{ 'Menu'|t }}" aria-label="{{ 'Menu'|t }}">☰</button>
+    {% endif %}
     <a class="ai-header__brand" href="{{ path('<front>') }}">
       Aaben<span>Intra</span>
     </a>
@@ -19,11 +21,14 @@
           {% endfor %}
         </div>
       {% endif %}
-      <a class="ai-iconbtn" href="/dashboard" title="{{ 'Home'|t }}" aria-label="{{ 'Home'|t }}">⌂</a>
+      {% if aabenintra_show_nav %}
+        <a class="ai-iconbtn" href="/dashboard" title="{{ 'Home'|t }}" aria-label="{{ 'Home'|t }}">⌂</a>
+      {% endif %}
       <button type="button" class="ai-iconbtn" data-ai-personalise-toggle aria-expanded="false" aria-controls="ai-personalise" title="{{ 'Personalise'|t }}" aria-label="{{ 'Personalise'|t }}">◐</button>
     </nav>
   </header>
 
+  {% if aabenintra_show_nav %}
   {# Left navigation drawer - the collapsible main menu + quick links. #}
   <div class="ai-nav__backdrop" data-ai-nav-backdrop></div>
   <aside id="ai-nav" class="ai-nav" data-ai-nav aria-label="{{ 'Navigation'|t }}">
@@ -53,6 +58,7 @@
       </nav>
     {% endif %}
   </aside>
+  {% endif %}
 
   <main class="ai-main" role="main">
     <a id="main-content" tabindex="-1"></a>
