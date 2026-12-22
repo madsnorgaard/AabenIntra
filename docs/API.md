@@ -29,8 +29,8 @@ returned unchanged.
 ### Authentication
 
 All endpoints use the Drupal session cookie of the logged-in user. There are
-no API keys, no bearer tokens and no anonymous access: every route requires a
-logged-in user. Anonymous page views redirect to `/user/login`, but routes
+no API keys, no bearer tokens and no anonymous access: every endpoint requires
+a logged-in user, also on a public demo tenant. Anonymous page views redirect to `/user/login`, but routes
 under `/api/` and `/aabenintra/` keep their `403`.
 
 Mutating requests additionally carry `X-CSRF-Token`. The token is minted

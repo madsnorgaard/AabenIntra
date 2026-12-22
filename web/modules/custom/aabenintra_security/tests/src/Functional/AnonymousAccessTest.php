@@ -25,7 +25,7 @@ final class AnonymousAccessTest extends BrowserTestBase {
   /**
    * {@inheritdoc}
    */
-  protected static $modules = ['node', 'search', 'aabenintra_security', 'aabenintra_theme'];
+  protected static $modules = ['node', 'search', 'aabenintra_security', 'aabenintra_theme', 'aabenintra_dashboard'];
 
   /**
    * The post update closes an open tenant; visitors are sent to log in.
@@ -62,6 +62,9 @@ final class AnonymousAccessTest extends BrowserTestBase {
     $this->drupalGet($path, ['query' => ['destination' => 'user/password']]);
     $this->assertSession()->addressEquals('/user/login');
 
+    $this->drupalGet('/dashboard');
+    $this->assertSession()->addressEquals('/user/login');
+
     // Script endpoints keep the status their callers check for.
     $this->drupalGet('/aabenintra/preferences');
     $this->assertSession()->statusCodeEquals(403);
@@ -77,6 +80,32 @@ final class AnonymousAccessTest extends BrowserTestBase {
     // A logged-in user without access still gets a real 403.
     $this->drupalGet('/admin/config');
     $this->assertSession()->statusCodeEquals(403);
+  }
+
+  /**
+   * A public demo tenant stays readable, but only its content pages.
+   */
+  public function testPublicDemoStaysOpen(): void {
+    $this->config('aabenintra_security.settings')->set('public_demo', TRUE)->save();
+    \Drupal::service('router.builder')->rebuild();
+    $anonymous = Role::load(RoleInterface::ANONYMOUS_ID);
+    self::assertInstanceOf(RoleInterface::class, $anonymous);
+    $anonymous->grantPermission('access content')->save();
+    $this->drupalCreateContentType(['type' => 'story', 'name' => 'Story']);
+    $this->drupalCreateNode(['type' => 'story', 'title' => 'Demo nyhed', 'status' => 1]);
+
+    \Drupal::moduleHandler()->loadInclude('aabenintra_security', 'php', 'aabenintra_security.post_update');
+    aabenintra_security_post_update_revoke_anonymous_content_access();
+
+    $this->drupalGet('/dashboard');
+    $this->assertSession()->addressEquals('/dashboard');
+    $this->assertSession()->statusCodeEquals(200);
+    $this->assertSession()->pageTextContains('Demo nyhed');
+
+    $this->drupalGet('/aabenintra/preferences');
+    $this->assertSession()->statusCodeEquals(403);
+    $this->drupalGet('/admin/config');
+    $this->assertSession()->addressEquals('/user/login');
   }
 
 }

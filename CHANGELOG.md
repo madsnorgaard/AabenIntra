@@ -44,7 +44,9 @@ How to maintain this file
   comments or media, and the page shows them no department or organisation
   names. The revoke now runs as a post update, because the hosted pipeline
   runs `drush updb` but not `deploy_post.sh`. Anonymous page views redirect to
-  `/user/login` and return to the requested page after login.
+  `/user/login` and return to the requested page after login. A tenant with
+  `aabenintra_security.settings:public_demo` set to true stays readable,
+  except the people directory and expert finder. Set it before deploying.
 
 ### Fixes
 - The language switcher on 403/404 pages links to the front page instead of

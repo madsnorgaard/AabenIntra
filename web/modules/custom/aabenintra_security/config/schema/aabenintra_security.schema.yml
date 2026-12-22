@@ -5,6 +5,9 @@ aabenintra_security.settings:
     enabled:
       type: boolean
       label: 'Emit security headers'
+    public_demo:
+      type: boolean
+      label: 'Public demo: content pages are readable without logging in'
     hsts:
       type: mapping
       label: 'Strict-Transport-Security'
