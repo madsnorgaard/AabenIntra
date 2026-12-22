@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\aabenintra_security\Functional;
 
 use Drupal\Tests\BrowserTestBase;
+use Drupal\search\Entity\SearchPage;
 use Drupal\user\Entity\Role;
 use Drupal\user\RoleInterface;
 use PHPUnit\Framework\Attributes\Group;
@@ -32,6 +33,13 @@ final class AnonymousAccessTest extends BrowserTestBase {
    */
   public function testPostUpdateClosesAnonymousAccess(): void {
     $permissions = ['access content', 'search content'];
+    // Core ships no search page, so /search/node would be a 404 here.
+    SearchPage::create([
+      'id' => 'node_search',
+      'label' => 'Content',
+      'path' => 'node',
+      'plugin' => 'node_search',
+    ])->save();
     $anonymous = Role::load(RoleInterface::ANONYMOUS_ID);
     self::assertInstanceOf(RoleInterface::class, $anonymous);
     foreach ($permissions as $permission) {
