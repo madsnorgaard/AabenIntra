@@ -29,6 +29,9 @@ final class AnonymousLoginRedirectSubscriber extends HttpExceptionSubscriberBase
 
   /**
    * {@inheritdoc}
+   *
+   * @return string[]
+   *   The request formats this subscriber handles.
    */
   protected function getHandledFormats(): array {
     return ['html'];

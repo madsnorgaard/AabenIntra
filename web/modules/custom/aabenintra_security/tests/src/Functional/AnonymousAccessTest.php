@@ -32,7 +32,12 @@ final class AnonymousAccessTest extends BrowserTestBase {
    */
   public function testPostUpdateClosesAnonymousAccess(): void {
     $permissions = ['access content', 'search content'];
-    user_role_grant_permissions(RoleInterface::ANONYMOUS_ID, $permissions);
+    $anonymous = Role::load(RoleInterface::ANONYMOUS_ID);
+    self::assertInstanceOf(RoleInterface::class, $anonymous);
+    foreach ($permissions as $permission) {
+      $anonymous->grantPermission($permission);
+    }
+    $anonymous->save();
     $this->drupalCreateContentType(['type' => 'story', 'name' => 'Story']);
     $node = $this->drupalCreateNode(['type' => 'story', 'title' => 'Intern nyhed', 'status' => 1]);
     $path = '/node/' . $node->id();

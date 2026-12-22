@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use Drupal\user\Entity\Role;
 use Drupal\user\RoleInterface;
 
 /**
@@ -17,10 +18,12 @@ use Drupal\user\RoleInterface;
  * install_prod.sh.
  */
 function aabenintra_security_post_update_revoke_anonymous_content_access(): void {
-  user_role_revoke_permissions(RoleInterface::ANONYMOUS_ID, [
-    'access content',
-    'search content',
-    'access comments',
-    'view media',
-  ]);
+  $role = Role::load(RoleInterface::ANONYMOUS_ID);
+  if (!$role) {
+    return;
+  }
+  foreach (['access content', 'search content', 'access comments', 'view media'] as $permission) {
+    $role->revokePermission($permission);
+  }
+  $role->save();
 }
