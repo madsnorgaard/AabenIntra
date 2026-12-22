@@ -140,7 +140,16 @@ $DRUSH en \
   aabenintra_social \
   aabenintra_kudos \
   aabenintra_channels \
-  aabenintra_activity
+  aabenintra_activity \
+  aabenintra_security
+
+echo "==> Intranet: no anonymous access to content"
+# Shared with existing tenants, which get it from updb. Not role:perm:remove,
+# which fails on a permission whose module (search) is not installed.
+$DRUSH php:eval '
+  \Drupal::moduleHandler()->loadInclude("aabenintra_security", "php", "aabenintra_security.post_update");
+  aabenintra_security_post_update_revoke_anonymous_content_access();
+'
 
 echo "==> Optional config whose dependencies are met by now"
 # Core installs a module's config/optional only while that module itself is

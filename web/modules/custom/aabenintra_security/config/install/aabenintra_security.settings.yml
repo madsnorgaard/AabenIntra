@@ -32,3 +32,6 @@ csp:
     base_uri: {  }
     form_action: {  }
     object_src: {  }
+# TRUE only on a tenant that holds nothing but demo content: visitors can then
+# read the dashboard and the other content pages without logging in.
+public_demo: false

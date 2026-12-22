@@ -131,8 +131,11 @@ ssh -p "$SSH_PORT" "$SSH_USER@$HOST" \
 ### 4.2 Smoke URLs and logs
 
 - `https://aabenintra.fenixnordic.solutions/` serves the front page
-  (`/dashboard`) with HTTP 200 for a logged-in user; what anonymous visitors
-  see depends on the tenant's `access content` permission.
+  (`/dashboard`) with HTTP 200 for a logged-in user and redirects anonymous
+  visitors to `/user/login`. So does any `/node/N` or `/taxonomy/term/N`.
+  On a public demo tenant these pages return 200 without a login instead:
+  `drush config:set aabenintra_security.settings public_demo true --input-format=yaml`,
+  then `drush cr`. Anonymous also needs the `access content` permission.
 - `/da/` renders the Danish interface (URL-prefix negotiation is active).
 - `/user/login` renders in the `aabenintra` theme; `/admin` in Gin.
 - `/sites/default/files/styles/tile_medium/...` for any story image returns
