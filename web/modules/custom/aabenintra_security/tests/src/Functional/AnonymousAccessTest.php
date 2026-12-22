@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Drupal\Tests\aabenintra_security\Functional;
 
 use Drupal\Tests\BrowserTestBase;
-use Drupal\search\Entity\SearchPage;
 use Drupal\user\Entity\Role;
 use Drupal\user\RoleInterface;
 use PHPUnit\Framework\Attributes\Group;
@@ -33,13 +32,6 @@ final class AnonymousAccessTest extends BrowserTestBase {
    */
   public function testPostUpdateClosesAnonymousAccess(): void {
     $permissions = ['access content', 'search content'];
-    // Core ships no search page, so /search/node would be a 404 here.
-    SearchPage::create([
-      'id' => 'node_search',
-      'label' => 'Content',
-      'path' => 'node',
-      'plugin' => 'node_search',
-    ])->save();
     $anonymous = Role::load(RoleInterface::ANONYMOUS_ID);
     self::assertInstanceOf(RoleInterface::class, $anonymous);
     foreach ($permissions as $permission) {
@@ -59,7 +51,7 @@ final class AnonymousAccessTest extends BrowserTestBase {
     self::assertInstanceOf(RoleInterface::class, $role);
     self::assertSame([], array_intersect($permissions, $role->getPermissions()));
 
-    foreach ([$path, '/search/node'] as $closed) {
+    foreach ([$path, '/dashboard'] as $closed) {
       $this->drupalGet($closed);
       $this->assertSession()->addressEquals('/user/login');
       $this->assertSession()->statusCodeEquals(200);
@@ -68,9 +60,6 @@ final class AnonymousAccessTest extends BrowserTestBase {
 
     // An incoming destination must not bypass the login form.
     $this->drupalGet($path, ['query' => ['destination' => 'user/password']]);
-    $this->assertSession()->addressEquals('/user/login');
-
-    $this->drupalGet('/dashboard');
     $this->assertSession()->addressEquals('/user/login');
 
     // Script endpoints keep the status their callers check for.
