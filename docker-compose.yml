@@ -39,6 +39,7 @@ services:
       - internal
 
   drupal:
+    mem_limit: 2g
     container_name: aabenintra_drupal
     env_file:
     - .env
