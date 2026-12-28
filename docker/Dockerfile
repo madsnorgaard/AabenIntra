@@ -2,7 +2,7 @@
 # always gets the image that was reviewed, not whatever the tag points at today.
 # Dependabot (docker ecosystem, .github/dependabot.yml) proposes digest bumps
 # and moves the tag when upstream retags; do not edit the digest by hand.
-FROM drupal:11-php8.4-apache@sha256:e6c90c1c7e3c925e77ac565b12b0aed08e9bd9e45c603049ec534448042f117e
+FROM drupal:11-php8.4-apache@sha256:e7804bf911fe2b680b82e2b0070d19c385a54040cab55056815cdb5b66040cb8
 
 # Tools needed at build/runtime: git for the on-VPS code checkout, the mysql
 # client for drush sql commands, unzip for composer package extraction.
