@@ -31,7 +31,7 @@
         "drupal/raven": "^8.0",
         "drupal/redis": "^1.11",
         "drupal/token": "^1.15",
-        "drush/drush": "^13.7"
+        "drush/drush": "^15.0"
     },
     "conflict": {
         "drupal/drupal": "*"
